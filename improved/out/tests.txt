@@ -1,0 +1,11 @@
+PASSED	T2c author-PIK links equal the generator's	generator 20561, chain 20561, differ 0
+PASSED	T2 AI persons equal the generator's	generator 12309, chain 12309, differ 0
+PASSED	T2b first paper year equal	0 persons differ
+PASSED	T1 annual observations equal the generator's	person-years generator 160020, chain 160020; largest relative gap 4.44e-16; other job 0; other sector 0
+PASSED	T3 pseudo-99th percentile on hand-made lists	990.0 (990), 1222.0 (1222)
+PASSED	T4 top-1-percent gap by year equals a plain computation from the truth	21 years; largest relative gap 6.99e-15
+PASSED	T5 one row per person-year in the sample	0 repeated rows
+PASSED	T7 zero-earnings quarters are ignored	272745 zero rows added; person-years 378494 and 378494; gaps equal True
+PASSED	T6 gap 2001 from the printed levels	294,000 against printed 294,000
+PASSED	T6 gap 2021 from the printed levels	1,548,000 against printed 1,500,000
+ALL PASSED

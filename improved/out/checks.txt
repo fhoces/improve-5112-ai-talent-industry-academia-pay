@@ -1,0 +1,51 @@
+Checks of the build of study 5112, 29 December 2026. All on made-up files (test/make_fake.py, seed 5112); no number below is a number of the study.
+
+== Tests (test/run_tests.py; T7 added by the second check, see out/tests.txt): chain against the generator's own truth, pairs as generator, chain
+PASSED	T2c author-PIK links equal the generator's	generator 20561, chain 20561, differ 0
+PASSED	T2 AI persons equal the generator's	generator 12309, chain 12309, differ 0
+PASSED	T2b first paper year equal	0 persons differ
+PASSED	T1 annual observations equal the generator's	person-years generator 160020, chain 160020; largest relative gap 4.44e-16; other job 0; other sector 0
+PASSED	T3 pseudo-99th percentile on hand-made lists	990.0 (990), 1222.0 (1222)
+PASSED	T4 top-1-percent gap by year equals a plain computation from the truth	21 years; largest relative gap 6.99e-15
+PASSED	T5 one row per person-year in the sample	0 repeated rows
+PASSED	T7 zero-earnings quarters are ignored	272745 zero rows added; person-years 378494 and 378494; gaps equal True
+PASSED	T6 gap 2001 from the printed levels	294,000 against printed 294,000
+PASSED	T6 gap 2021 from the printed levels	1,548,000 against printed 1,500,000
+ALL PASSED
+== Planted errors (test/plant.py), each in a fresh copy of code/
+CAUGHT	P1 wrong percentile (95th)	failed: T3 pseudo-99th percentile on hand-made lists; T4 top-1-percent gap by year equals a plain computation from the truth
+CAUGHT	P2 gap at the mean in place of the top percentile	failed: T4 top-1-percent gap by year equals a plain computation from the truth
+CAUGHT	P3 nominal in place of real dollars	failed: T1 annual observations equal the generator's; T4 top-1-percent gap by year equals a plain computation from the truth
+CAUGHT	P4 deflated to the 2015 annual mean in place of June 2015	failed: T1 annual observations equal the generator's; T4 top-1-percent gap by year equals a plain computation from the truth
+CAUGHT	P5 records with several PIKs kept	failed: T2c author-PIK links equal the generator's; chain runs
+CAUGHT	P5b records with several PIKs kept, conflicts resolved to one PIK	failed: T2c author-PIK links equal the generator's; T2 AI persons equal the generator's; T2b first paper year equal; T4 top-1-percent gap by year equals a plain computation from the truth
+CAUGHT	P6 persons repeated once per paper in the merge with earnings	failed: T4 top-1-percent gap by year equals a plain computation from the truth; T5 one row per person-year in the sample
+CAUGHT	P7 wrong employer type (NAICS 611, three digits)	failed: T1 annual observations equal the generator's; T4 top-1-percent gap by year equals a plain computation from the truth
+CAUGHT	P8 average of levels in place of logs in the pseudo-percentile	failed: T4 top-1-percent gap by year equals a plain computation from the truth
+CAUGHT	P9 triangulation window of 1 year in place of 2	failed: T2c author-PIK links equal the generator's; T2 AI persons equal the generator's; T2b first paper year equal; T4 top-1-percent gap by year equals a plain computation from the truth
+CAUGHT	P10 dominant job by the lowest earnings	failed: T1 annual observations equal the generator's; T4 top-1-percent gap by year equals a plain computation from the truth
+ALL PLANTED ERRORS CAUGHT
+== Every option of every switch, run once (out/switch-smoke.txt)
+13 options run to the end. 3 stop at the rule of appendix A.4 (fewer than 5 observations above the rank of the 99th percentile) in the made-up 2001 industry cell, because they drop many made-up persons: multi_pik=keep_all, multi_pik=keep_lowest, person_papers=linked_records.
+
+== Clean copy (mktemp -d): generator output identical (ehf, pvs_candidates, truth_annual); out/main.txt, out/series.tsv, out/choices.tsv identical.
+
+== Printed values: none in code/ nor in the generator (grep for 595, 1940, 1.94, 301, 392, 294, 1500000, 42000: no hit); they live in test/targets.tsv only.
+
+== Main number against the paper: not computed (no access to the authors' data).
+
+== Second check (29 December 2026, a new agent that did not build the chain)
+Own program from the paper and the list of choices fixed before any run, run before the chain was opened: gap equal in all 21 years (largest relative difference 5e-10), same counts in every cell.
+Planted errors of the checker, each in a fresh copy of code/:
+  CAUGHT	C1 person in both sectors in one year (best job per sector kept)	failed: T1, T4, T5
+  CAUGHT	C2 pseudo-percentile over 10 values (k-5..k+4)	failed: T3, T4
+  CAUGHT	C3 pseudo-percentile over 9 values (width 4)	failed: T4
+  CAUGHT	C3b pseudo-percentile over 13 values (width 6)	failed: T4
+  CAUGHT	C4 deflator applied twice	failed: T1, T4
+  CAUGHT	C5 CPI of the year before	failed: T1, T4
+  CAUGHT	C6 beginning-of-quarter read as the quarter after	failed: T1, T4
+  CAUGHT	C7 rank floor(0.99 n) in place of ceil	failed: T3, T4
+  CAUGHT	C8 years before the first paper kept	failed: T4
+  NOT CAUGHT	C9 zero-earnings quarters kept	failed: none
+  CAUGHT	C9 zero-earnings quarters kept	failed: T7 (after T7 was added; before: NOT CAUGHT)
+Test T7 added (zero-earnings quarters ignored). Tests made independent of the paper's text. out/main.txt and out/series.tsv unchanged.

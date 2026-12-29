@@ -1,0 +1,12 @@
+CAUGHT	P1 wrong percentile (95th)	failed: T3 pseudo-99th percentile on hand-made lists; T4 top-1-percent gap by year equals a plain computation from the truth
+CAUGHT	P2 gap at the mean in place of the top percentile	failed: T4 top-1-percent gap by year equals a plain computation from the truth
+CAUGHT	P3 nominal in place of real dollars	failed: T1 annual observations equal the generator's; T4 top-1-percent gap by year equals a plain computation from the truth
+CAUGHT	P4 deflated to the 2015 annual mean in place of June 2015	failed: T1 annual observations equal the generator's; T4 top-1-percent gap by year equals a plain computation from the truth
+CAUGHT	P5 records with several PIKs kept	failed: T2c author-PIK links equal the generator's; chain runs
+CAUGHT	P5b records with several PIKs kept, conflicts resolved to one PIK	failed: T2c author-PIK links equal the generator's; T2 AI persons equal the generator's; T2b first paper year equal; T4 top-1-percent gap by year equals a plain computation from the truth
+CAUGHT	P6 persons repeated once per paper in the merge with earnings	failed: T4 top-1-percent gap by year equals a plain computation from the truth; T5 one row per person-year in the sample
+CAUGHT	P7 wrong employer type (NAICS 611, three digits)	failed: T1 annual observations equal the generator's; T4 top-1-percent gap by year equals a plain computation from the truth
+CAUGHT	P8 average of levels in place of logs in the pseudo-percentile	failed: T4 top-1-percent gap by year equals a plain computation from the truth
+CAUGHT	P9 triangulation window of 1 year in place of 2	failed: T2c author-PIK links equal the generator's; T2 AI persons equal the generator's; T2b first paper year equal; T4 top-1-percent gap by year equals a plain computation from the truth
+CAUGHT	P10 dominant job by the lowest earnings	failed: T1 annual observations equal the generator's; T4 top-1-percent gap by year equals a plain computation from the truth
+ALL PLANTED ERRORS CAUGHT

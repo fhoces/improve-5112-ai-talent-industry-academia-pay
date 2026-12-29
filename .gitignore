@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pdf
+*.zip
+improved/inputs/cpi/
+improved/inputs/paper/
+improved/inputs/data/
+made-up/
+improved/made-up/
+.DS_Store

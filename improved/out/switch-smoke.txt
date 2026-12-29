@@ -1,0 +1,16 @@
+STOPS	multi_pik=keep_all	ValueError: too few observations (207) around the percentile
+STOPS	multi_pik=keep_lowest	ValueError: too few observations (464) around the percentile
+runs	author_conflict=keep_modal
+STOPS	person_papers=linked_records	ValueError: too few observations (487) around the percentile
+runs	paper_field=all
+runs	modal_tie=any_ai
+runs	first_year=exclude
+runs	dominant_pool=fullq
+runs	avg_quarters=all_fullq
+runs	cpi_period=annual_mean
+runs	cpi_period=mid_month
+runs	topcode=500000
+runs	naics_missing=industry
+runs	pctile_def=stata
+runs	pctile_def=r7
+runs	smoothing=ma3
