@@ -5,8 +5,8 @@
 | Study | Attention (And Money) Is All You Need: Why Universities Are Struggling to Keep AI Talent |
 | Authors | Ufuk Akcigit, Craig A. Chikis, Emin Dinlersoz and Nathan Goldschlag, 2026 |
 | Version used | NBER Working Paper 34964, March 2026, with its online appendix, https://doi.org/10.3386/w34964 |
-| Census score before | 3 of 7: code and data not published; the paper links publication records to confidential earnings records of the Census Bureau, reachable only through an approved project in a Census research data center |
-| Census score after | 4 of 7: code of ours, written from the paper, runs from linked records of the shape the paper describes to the main number, tested on made-up files; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: code and data not published; the paper links publication records to confidential earnings records of the Census Bureau, reachable only through an approved project in a Census research data center |
+| Census score after | 3 of 6: code of ours, written from the paper, runs from linked records of the shape the paper describes to the main number, tested on made-up files; mark "our code, never run on the authors' data" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 6.63 dollars at API list prices: 3.60 for the searches, the code and its checks and 3.03 for the second check and this repository |
